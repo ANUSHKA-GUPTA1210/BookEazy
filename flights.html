@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Flights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flight-page">
+
+<nav>
+
+  <h2>✈️ BookEazy</h2>
+
+  <div>
+    <a href="index.html">Home</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+
+</nav>
+
+<div class="container">
+
+  <h1>Search Flights</h1>
+
+  <div class="flight-search">
+
+    <input
+      type="text"
+      id="from"
+      placeholder="From"
+    >
+
+    <input
+      type="text"
+      id="to"
+      placeholder="To"
+    >
+
+    <input
+      type="date"
+      id="date"
+    >
+
+    <button onclick="searchFlights()">
+      Search Flights
+    </button>
+
+  </div>
+
+  <div id="flight-results"></div>
+
+</div>
+
+<script>
+
+function searchFlights(){
+
+  const from =
+    document.getElementById('from')
+    .value
+    .trim()
+    .toLowerCase();
+
+  const to =
+    document.getElementById('to')
+    .value
+    .trim()
+    .toLowerCase();
+
+  const date =
+    document.getElementById('date')
+    .value;
+
+  const results =
+    document.getElementById('flight-results');
+
+  results.innerHTML = "";
+
+  if(
+    from === "" ||
+    to === "" ||
+    date === ""
+  ){
+
+    alert("Please fill all fields");
+
+    return;
+  }
+
+  // DIRECT FLIGHTS
+
+  if(from === "lucknow" && to === "goa"){
+
+    results.innerHTML = `
+
+    <div class="flight-card">
+
+      <h2>IndiGo Airlines</h2>
+
+      <p>Lucknow ➜ Goa</p>
+
+      <p>Departure: 10:30 AM</p>
+
+      <p>Date: ${date}</p>
+
+      <p>₹4500</p>
+
+      <button>Book Flight</button>
+
+    </div>
+
+    <div class="flight-card">
+
+      <h2>Air India</h2>
+
+      <p>Lucknow ➜ Goa</p>
+
+      <p>Departure: 4:15 PM</p>
+
+      <p>Date: ${date}</p>
+
+      <p>₹5200</p>
+
+      <button>Book Flight</button>
+
+    </div>
+
+    `;
+  }
+
+  else if(from === "delhi" && to === "mumbai"){
+
+    results.innerHTML = `
+
+    <div class="flight-card">
+
+      <h2>Vistara</h2>
+
+      <p>Delhi ➜ Mumbai</p>
+
+      <p>Departure: 9:00 AM</p>
+
+      <p>Date: ${date}</p>
+
+      <p>₹4000</p>
+
+      <button>Book Flight</button>
+
+    </div>
+
+    <div class="flight-card">
+
+      <h2>SpiceJet</h2>
+
+      <p>Delhi ➜ Mumbai</p>
+
+      <p>Departure: 7:30 PM</p>
+
+      <p>Date: ${date}</p>
+
+      <p>₹6100</p>
+
+      <button>Book Flight</button>
+
+    </div>
+
+    `;
+  }
+
+  else if(from === "bangalore" && to === "hyderabad"){
+
+    results.innerHTML = `
+
+    <div class="flight-card">
+
+      <h2>Akasa Air</h2>
+
+      <p>Bangalore ➜ Hyderabad</p>
+
+      <p>Departure: 1:45 PM</p>
+
+      <p>Date: ${date}</p>
+
+      <p>₹3500</p>
+
+      <button>Book Flight</button>
+
+    </div>
+
+    `;
+  }
+
+  // NO DIRECT FLIGHT BUT ALTERNATIVES
+
+  else{
+
+    results.innerHTML = `
+
+    <div class="flight-card">
+
+      <h2>No Direct Flights Found</h2>
+
+      <p>
+        Route:
+      </p>
+
+      <h3>
+        ${from.toUpperCase()}
+        ➜
+        ${to.toUpperCase()}
+      </h3>
+
+      <p>
+        Try Connecting Flights:
+      </p>
+
+      <hr>
+
+      <p>
+        ${from.toUpperCase()}
+        ➜ DELHI ➜
+        ${to.toUpperCase()}
+      </p>
+
+      <p>
+        ₹6500
+      </p>
+
+      <button>
+        View Option
+      </button>
+
+      <br><br>
+
+      <p>
+        ${from.toUpperCase()}
+        ➜ MUMBAI ➜
+        ${to.toUpperCase()}
+      </p>
+
+      <p>
+        ₹7200
+      </p>
+
+      <button>
+        View Option
+      </button>
+
+    </div>
+
+    `;
+  }
+}
+
+</script>
+
+</body>
+
+</html>

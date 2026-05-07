@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="booking-box">
+
+  <h1>Booking Form</h1>
+
+  <input type="text" placeholder="Your Name" id="name">
+  <input type="email" placeholder="Email" id="email">
+  <input type="date" id="date">
+
+  <button onclick="confirmBooking()">Confirm Booking</button>
+
+</div>
+
+<script>
+async function confirmBooking(){
+
+  const response = await fetch('/api/book', {
+    method:'POST'
+  });
+
+  const data = await response.json();
+
+  alert(data.message);
+
+  window.location.href = 'dashboard.html';
+}
+</script>
+
+</body>
+</html>

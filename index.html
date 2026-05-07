@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>BookEazy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<script>
+
+const isLoggedIn =
+localStorage.getItem("loggedIn");
+
+if(isLoggedIn !== "true"){
+
+  window.location.href = "login.html";
+}
+
+</script>
+
+<nav>
+
+ <h1>BookEazy</h1>
+
+ 
+
+</nav>
+
+<section class="hero-banner">
+
+  <div class="overlay">
+
+    <h1>Explore The World With BookEazy</h1>
+
+    <p>
+      Flights • Hotels • Resorts • Holiday Packages
+    </p>
+
+    
+  </div>
+
+</section>
+
+<section class="services">
+
+ <div
+  class="service-card"
+  onclick="goToFlights()"
+>
+
+  <h2>✈ Flights</h2>
+
+  <p>Book cheap flights instantly</p>
+
+</div>
+ <div
+  class="service-card"
+  onclick="goToHotels()"
+>
+
+  <h2>🏨 Hotels</h2>
+
+  <p>Find luxury and budget hotels</p>
+
+</div>
+
+  
+
+</section>
+
+<section class="offers-section">
+
+  <h1>Special Offers</h1>
+
+  <div class="offer-container">
+
+    <div
+  class="offer-card"
+  onclick="showOffer('Goa Beach Offer')"
+>
+  <h2>Goa Trip</h2>
+  <p>40% OFF on Beach Resorts</p>
+</div>
+
+<div
+  class="offer-card"
+  onclick="showOffer('Flight Discount')"
+>
+  <h2>Flight Sale</h2>
+  <p>Flat ₹1500 OFF</p>
+</div>
+
+<<div
+  class="offer-card"
+  onclick="showOffer('Goa Beach Offer')"
+>
+  <h2>Goa Trip</h2>
+  <p>40% OFF on Beach Resorts</p>
+</div>
+
+<div
+  class="offer-card"
+  onclick="showOffer('Flight Discount')"
+>
+  <h2>Flight Sale</h2>
+  <p>Flat ₹1500 OFF</p>
+</div>
+
+<div
+  class="offer-card"
+  onclick="showOffer('Summer Package')"
+>
+  <h2>Summer Vacation</h2>
+  <p>Family Packages Available</p>
+</div>
+
+  </div>
+
+</section>
+
+<script>
+
+function startBooking(){
+
+  window.location.href = "hotels.html";
+}
+function goToFlights(){
+
+  window.location.href = "flights.html";
+}
+
+function goToHotels(){
+
+  window.location.href = "hotels.html";
+}
+
+function showOffer(offer){
+
+  if(offer === "Goa Beach Offer"){
+
+    alert(
+      "Special Goa Offer!\n\n" +
+      "• 40% OFF on Resorts\n" +
+      "• Free Breakfast\n" +
+      "• 3 Nights Package\n" +
+      "• Starting ₹7999"
+    );
+  }
+
+  else if(offer === "Flight Discount"){
+
+    alert(
+      "Flight Offer!\n\n" +
+      "• Flat ₹1500 OFF\n" +
+      "• Valid on Domestic Flights\n" +
+      "• Use Code: BOOK1500"
+    );
+  }
+
+  else{
+
+    alert(
+      "Summer Vacation Package!\n\n" +
+      "• Family Tour Package\n" +
+      "• Hotel + Flight Included\n" +
+      "• Starting ₹14999"
+    );
+  }
+}
+
+function showOffer(offer){
+
+  if(offer === "Goa Beach Offer"){
+
+    alert(
+      "Special Goa Offer!\n\n" +
+      "• 40% OFF on Resorts\n" +
+      "• Free Breakfast\n" +
+      "• 3 Nights Package\n" +
+      "• Starting ₹7999"
+    );
+  }
+
+  else if(offer === "Flight Discount"){
+
+    alert(
+      "Flight Offer!\n\n" +
+      "• Flat ₹1500 OFF\n" +
+      "• Valid on Domestic Flights\n" +
+      "• Use Code: BOOK1500"
+    );
+  }
+
+  else{
+
+    alert(
+      "Summer Vacation Package!\n\n" +
+      "• Family Tour Package\n" +
+      "• Hotel + Flight Included\n" +
+      "• Starting ₹14999"
+    );
+  }
+}
+
+</script>
+
+</body>
+
+</html>

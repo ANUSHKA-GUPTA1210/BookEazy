@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Hotels</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="hotel-page">
+
+<nav>
+
+  <h2>🏨 BookEazy</h2>
+
+  <div>
+    <a href="index.html">Home</a>
+    <a href="flights.html">Flights</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+
+</nav>
+
+<div class="container">
+
+  <h1>Search Hotels</h1>
+
+  <div class="search-box">
+
+    <input
+      type="text"
+      id="location"
+      placeholder="Enter Location"
+    >
+
+    <button onclick="searchHotels()">
+      Search Hotels
+    </button>
+
+  </div>
+
+  <div
+    class="hotel-list"
+    id="hotel-results"
+  ></div>
+
+</div>
+
+<script>
+
+function searchHotels(){
+
+  const location =
+    document.getElementById('location')
+    .value
+    .trim()
+    .toLowerCase();
+
+  const results =
+    document.getElementById('hotel-results');
+
+  results.innerHTML = "";
+
+  // GOA HOTELS
+
+  if(location === "goa"){
+
+    results.innerHTML = `
+
+    <div class="hotel-card">
+
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945">
+
+      <div class="hotel-content">
+
+        <h2>Sea View Resort</h2>
+
+        <p>📍 Goa</p>
+
+        <p>⭐ 4.5</p>
+
+        <p>₹4500/night</p>
+
+        <button>Book Now</button>
+
+      </div>
+
+    </div>
+
+    <div class="hotel-card">
+
+      <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa">
+
+      <div class="hotel-content">
+
+        <h2>Beach Paradise Hotel</h2>
+
+        <p>📍 Goa</p>
+
+        <p>⭐ 4.2</p>
+
+        <p>₹3800/night</p>
+
+        <button>Book Now</button>
+
+      </div>
+
+    </div>
+
+    `;
+  }
+
+  // DELHI HOTELS
+
+  else if(location === "delhi"){
+
+    results.innerHTML = `
+
+    <div class="hotel-card">
+
+      <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+
+      <div class="hotel-content">
+
+        <h2>Royal Palace Hotel</h2>
+
+        <p>📍 Delhi</p>
+
+        <p>⭐ 4.4</p>
+
+        <p>₹5200/night</p>
+
+        <button>Book Now</button>
+
+      </div>
+
+    </div>
+
+    <div class="hotel-card">
+
+      <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+
+      <div class="hotel-content">
+
+        <h2>Delhi Residency</h2>
+
+        <p>📍 Delhi</p>
+
+        <p>⭐ 4.1</p>
+
+        <p>₹4100/night</p>
+
+        <button>Book Now</button>
+
+      </div>
+
+    </div>
+
+    `;
+  }
+
+  // MUMBAI HOTELS
+
+  else if(location === "mumbai"){
+
+    results.innerHTML = `
+
+    <div class="hotel-card">
+
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c">
+
+      <div class="hotel-content">
+
+        <h2>Marine Drive Hotel</h2>
+
+        <p>📍 Mumbai</p>
+
+        <p>⭐ 4.6</p>
+
+        <p>₹6200/night</p>
+
+        <button>Book Now</button>
+
+      </div>
+
+    </div>
+
+    <div class="hotel-card">
+
+      <img src="https://images.unsplash.com/photo-1455587734955-081b22074882">
+
+      <div class="hotel-content">
+
+        <h2>Luxury Inn Mumbai</h2>
+
+        <p>📍 Mumbai</p>
+
+        <p>⭐ 4.3</p>
+
+        <p>₹4800/night</p>
+
+        <button>Book Now</button>
+
+      </div>
+
+    </div>
+
+    `;
+  }
+
+  // ANY OTHER LOCATION
+
+  else{
+
+    results.innerHTML = `
+
+    <div class="hotel-card">
+
+      <img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c">
+
+      <div class="hotel-content">
+
+        <h2>${location.toUpperCase()} Grand Stay</h2>
+
+        <p>📍 ${location.toUpperCase()}</p>
+
+        <p>⭐ 4.0</p>
+
+        <p>₹3500/night</p>
+
+        <button>Book Now</button>
+
+      </div>
+
+    </div>
+
+    `;
+  }
+}
+
+</script>
+
+</body>
+
+</html>

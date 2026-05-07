@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hotel Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <h2>✈️ BookEazy</h2>
+</nav>
+
+<div class="details-page">
+
+  <img id="hotel-image">
+
+  <h1 id="hotel-name"></h1>
+
+  <p id="hotel-location"></p>
+
+  <p id="hotel-rating"></p>
+
+  <p id="hotel-price"></p>
+
+  <a href="booking.html">
+    <button>Book Now</button>
+  </a>
+
+</div>
+
+<script>
+const hotel = JSON.parse(localStorage.getItem('selectedHotel'));
+
+if(hotel){
+  document.getElementById('hotel-image').src = hotel.image;
+  document.getElementById('hotel-name').innerText = hotel.name;
+  document.getElementById('hotel-location').innerText = 'Location: ' + hotel.location;
+  document.getElementById('hotel-rating').innerText = 'Rating: ' + hotel.rating;
+  document.getElementById('hotel-price').innerText = 'Price: ₹' + hotel.price;
+}
+</script>
+
+</body>
+</html>
